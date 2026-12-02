@@ -7,6 +7,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Se
 
 ## [Unreleased]
 
+### Changed (2026-12-02; owner: "approve Slice 2" of booking-platform `plans/2026-12-02-widget-email-required.md`)
+- `index.html` now loads `assets/booking-widget.91b4ba38.js` and `assets/booking-widget.f9752625.css` (booking-platform `555d546`, built from a clean export; SHA-256 `91b4ba38…` and `f9752625…`), with the unchanged theme `booking-widget.theme.856c0ad2.css`. The details step now requires an email and checks it with the server's own rule before the customer can continue; before, the field said "Optional – for appointment reminders." although every booking without a valid email was rejected at the last step, after a slot hold (booking-platform audit finding F-BP-004). Nothing else on the page changes.
+- The previous files `booking-widget.39815412.js` and `booking-widget.70e439a1.css` stay in `assets/` and on the server: rollback is pointing `index.html` back at them. The manage page (`manage/index.html`) is unchanged and keeps its own files.
+
 ### Added (2026-11-22; LIVE on the server, owner: "place the Jones manage page")
 - `manage/index.html` — the customer manage page (`https://jones-barbor-shop.craftandconscious.com/manage/`): the booking widget in `data-mode="manage"`, where a customer opens the emailed link `/manage/#<token>` to see the booking, cancel it or move it to another time. `noindex`, `referrer no-referrer`, no third-party request (no font host, no analytics); the token stays after the `#` and the widget removes it from the address. `data-resend-link` is off until the shop's email is on. It is not linked from any page and no email is sent yet (R-018), so nothing points to it.
 - `assets/booking-widget.9fe9bce3.js`, `assets/booking-widget.544f5b4b.css` — the widget build that has manage mode (booking-platform `f8848e0`; SHA-256 `9fe9bce3…` and `544f5b4b…`, the same bytes the end-to-end proof drove). The manage page loads them with the existing theme `assets/booking-widget.theme.856c0ad2.css`. The booking page `index.html` still loads the 2026-11-18 files; it is unchanged.
